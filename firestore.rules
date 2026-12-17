@@ -1,0 +1,13 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isSuperadmin() {
+      return request.auth != null
+        && request.auth.token.email in ['yousuf@manush.tech'];
+    }
+    match /categories/{id} { allow read: if true; allow write: if isSuperadmin(); }
+    match /issues/{id}  { allow read: if true; allow write: if isSuperadmin(); }
+    match /modules/{id} { allow read: if true; allow write: if isSuperadmin(); }
+    match /entries/{id} { allow read: if true; allow write: if isSuperadmin(); }
+  }
+}
